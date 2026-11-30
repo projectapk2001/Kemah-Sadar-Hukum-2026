@@ -14,6 +14,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden
 .btn{padding:10px 15px;border-radius:10px;font-weight:700;background:var(--red);color:white}.btn:hover{filter:brightness(1.07)}.btn.secondary{background:#eef0f5;color:#283247}.btn.gold{background:var(--gold);color:#2b2630}.btn.danger{background:#b42332}.btn.small{padding:7px 10px;font-size:12px}.btn.full{width:100%;margin-top:8px}
 .app{min-height:100vh}.topbar{height:68px;background:var(--red);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #33080b22}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.brand img{width:45px;height:45px;object-fit:contain;background:white;border-radius:50%;padding:2px}.brand small{display:block;font-size:10px;font-weight:500;opacity:.85;letter-spacing:1px}.top-actions{display:flex;align-items:center;gap:10px}.top-actions span{font-size:12px}
 .layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 12px}.nav-label{font-size:10px;color:#9aa2b1;font-weight:800;letter-spacing:1.2px;padding:12px 12px 7px}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#4d5668;font-weight:650;text-align:left;width:100%;background:transparent}.nav:hover,.nav.active{background:#fff0f0;color:var(--red)}.nav .ico{width:20px;text-align:center;font-size:17px}.main{padding:26px;min-width:0;max-width:1600px;width:100%;margin:0 auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h2{margin:0;font-size:24px;color:var(--navy)}.page-head p{margin:4px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #18223a06}.stat .s-label{color:var(--muted);font-size:12px;font-weight:650}.stat strong{display:block;font-size:27px;color:var(--navy);margin:6px 0}.stat small{color:var(--muted)}.panel{margin-bottom:16px}.panel h3{margin:0 0 14px;color:var(--navy);font-size:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-head h3{margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .wide{grid-column:1/-1}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#697386;background:#f8f9fb}td{font-size:13px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}.pill.green{background:#e7f7ef;color:#087443}.pill.red{background:#ffeded;color:#a51c28}.pill.amber{background:#fff4d9;color:#8b5b00}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #d9deea;border-radius:9px;padding:9px 11px;background:white}.toolbar input{min-width:190px}.actions{display:flex;gap:6px}.empty{text-align:center;color:#8b93a2;padding:28px}.hint{font-size:12px;color:var(--muted);margin:7px 0}.size-grid{display:grid;grid-template-columns:repeat(7,minmax(55px,1fr));gap:8px}.size-grid .field{margin:0}.size-grid input{text-align:center;padding:9px 4px}.checkrow{display:flex;gap:8px;align-items:center;margin:9px 0;color:#465064}.checkrow input{width:auto}.modal-back{position:fixed;inset:0;background:#10182888;display:grid;place-items:center;padding:16px;z-index:20}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:20px}.modal h3{margin:0;color:var(--navy)}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;bottom:22px;right:22px;background:#172b47;color:#fff;padding:12px 17px;border-radius:10px;z-index:30;box-shadow:0 8px 30px #0003}.progress{height:9px;background:#edf0f4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}.logo-small{width:54px;height:54px;object-fit:contain}.footer-note{font-size:11px;color:#9aa2b1;text-align:center;padding:15px}
+.proof-viewer{position:fixed;inset:0;z-index:60;background:#101828d9;display:grid;place-items:center;padding:14px}
+.proof-viewer-card{width:min(900px,100%);height:min(92vh,850px);background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.proof-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.proof-viewer-body{flex:1;min-height:0;display:grid;place-items:center;background:#f2f4f7;overflow:auto;padding:10px}
+.proof-viewer-body img{max-width:100%;max-height:100%;object-fit:contain}
+.proof-viewer-body iframe{width:100%;height:100%;border:0;background:#fff}
+
 @media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:205px minmax(0,1fr)}.main{padding:20px}}
 @media(max-width:680px){.topbar{padding:0 13px;height:60px}.brand{font-size:12px}.brand img{width:38px;height:38px}.top-actions span{display:none}.layout{display:block}.sidebar{position:sticky;top:60px;z-index:4;display:flex;overflow-x:auto;padding:7px;border-right:0;border-bottom:1px solid var(--line);gap:4px}.nav-label{display:none}.nav{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px;margin:0}.nav .ico{width:auto}.main{padding:16px 12px}.page-head h2{font-size:20px}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.grid2,.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.size-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:14px}.page-head{margin-bottom:15px}.top-actions .btn{padding:8px 10px}}
 
@@ -1686,8 +1693,30 @@ function toggleLoginPassword(){const p=$('#password');p.type=p.type==='password'
 function login(e){e.preventDefault();if(!cloudReady)return toast('Mohon tunggu, database sedang dimuat.');if($('#username').value===db.settings.admin&&$('#password').value===db.settings.pass){sessionStorage.setItem('ksh_admin','yes');showApp()}else toast('Username atau password salah.')}
 $('#loginForm').addEventListener('submit',login);
 function showApp(){if(sessionStorage.getItem('ksh_admin')!=='yes')return;$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');render()}
-function logout(){sessionStorage.removeItem('ksh_admin');$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden');$('#password').value=''}
-$$('.nav').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;$$('.nav').forEach(x=>x.classList.toggle('active',x===b));render()}));
+function logout(){sessionStorage.removeItem('ksh_admin');page='dashboard';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden');$('#password').value=''}
+$$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+// Keep browser/mobile swipe-back inside the single-page app.
+(function(){
+  try{history.replaceState({kshPage:page},'',location.pathname+location.search+'#'+page)}catch(_){}
+  window.addEventListener('popstate',function(event){
+    if(sessionStorage.getItem('ksh_admin')!=='yes') return;
+    const target=event.state?.kshPage;
+    if(target && ['dashboard','kegiatan','peserta','panitia','pembayaran','registrasi','pengaturan'].includes(target)){
+      page=target;
+      $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+      render();
+    }else{
+      // Reinsert an in-app history entry instead of navigating away from the app.
+      try{history.pushState({kshPage:page},'',location.pathname+location.search+'#'+page)}catch(_){}
+      if(page!=='dashboard'){
+        page='dashboard';
+        $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page==='dashboard'));
+        render();
+      }
+    }
+  });
+})();
+
 function head(title,desc,action=''){return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div>${action}</div>`}
 function stat(label,value,sub){return `<div class="stat"><div class="s-label">${label}</div><strong>${value}</strong><small>${sub||''}</small></div>`}
 function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="empty">Belum ada data.</td></tr>`}</tbody></table></div>`}
@@ -1722,7 +1751,13 @@ function dashboard(){
     <section class="panel dash-notice-panel"><div class="dash-panel-head"><h3>♟ &nbsp; Pengumuman</h3><button class="btn small" onclick="go('kegiatan')">Lihat Semua →</button></div>${notice}</section>
   </div>
   <div class="dash-quick"><button class="btn" onclick="go('peserta')">＋ Input Peserta</button><button class="btn secondary" onclick="go('panitia')">＋ Tambah Panitia</button><button class="btn secondary" onclick="go('pembayaran')">▣ Input Pembayaran</button><button class="btn secondary" onclick="go('registrasi')">♧ Registrasi Baju</button></div>`;
-}function go(p){page=p;$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+}function go(p){
+  if(!p || p===page) return;
+  page=p;
+  try{history.pushState({kshPage:page},'',location.pathname+location.search+'#'+page)}catch(_){}
+  $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+  render();
+}
 function scheduleDate(value){if(!value)return 'Tanggal belum ditentukan';const d=new Date(value+'T00:00:00');return Number.isNaN(d.getTime())?esc(value):new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric'}).format(d)}
 function scheduleItems(type){return db.activities.filter(a=>(a.type||'Kegiatan')===type).slice().sort((a,b)=>(a.date||a.due||'9999-12-31').localeCompare(b.date||b.due||'9999-12-31')||String(a.startTime||'').localeCompare(String(b.startTime||'')))}
 function scheduleCard(a){let date=a.date||a.due||'',time=[a.startTime,a.endTime].filter(Boolean).join('–');return `<article class="schedule-card"><div class="schedule-date"><b>${date?esc(new Date(date+'T00:00:00').getDate().toString().padStart(2,'0')):'--'}</b><span>${date?esc(new Intl.DateTimeFormat('id-ID',{month:'short'}).format(new Date(date+'T00:00:00'))):'TBD'}</span></div><div class="schedule-content"><div class="schedule-title-row"><h4>${esc(a.name)}</h4><span class="pill ${a.done?'green':'amber'}">${a.done?'TERLAKSANA':'TERJADWAL'}</span></div><div class="schedule-meta">${date?`<span>▣ ${scheduleDate(date)}</span>`:''}${time?`<span>◷ ${esc(time)}</span>`:''}${a.location?`<span>⌖ ${esc(a.location)}</span>`:''}</div>${a.pic?`<p class="schedule-pic">${a.type==='Materi'?'Pemateri':'Penanggung jawab'}: ${esc(a.pic)}</p>`:''}${a.note?`<p class="schedule-note">${esc(a.note)}</p>`:''}<div class="actions"><button class="btn small secondary" onclick="toggleActivity('${a.id}')">${a.done?'Batalkan status':'Tandai terlaksana'}</button><button class="btn small secondary" onclick="activityModal('${a.id}')">Edit</button><button class="btn small danger" onclick="del('activities','${a.id}')">Hapus</button></div></div></article>`}
@@ -1744,9 +1779,53 @@ function generatePeople(){let n=Math.min(200,Math.max(1,+$('#pCount').value||1))
 function saveNewPeople(){let names=$$('.newPName');let sizes=$$('.newPSize');let roles=$$('.newPRole');let added=0;names.forEach((x,i)=>{if(x.value.trim()){db.committee.push({id:crypto.randomUUID(),name:x.value.trim(),size:sizes[i].value,role:roles[i].value});added++}});save();closeModal();render();toast(added+' data panitia disimpan.')}
 function personModal(id){let p=db.committee.find(x=>x.id===id);modal('Edit Data Panitia',`<div class="field"><label>Nama</label><input id="pName" value="${esc(p.name)}"></div><div class="field"><label>Ukuran Baju</label><select id="pSize">${SIZES.map(s=>`<option ${s===p.size?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label>Jabatan / Tugas</label><input id="pRole" value="${esc(p.role||'')}"></div>`,`savePerson('${id}')`)}
 function savePerson(id){let p=db.committee.find(x=>x.id===id);p.name=$('#pName').value.trim();p.size=$('#pSize').value;p.role=$('#pRole').value;save();closeModal();render()}
-function paymentHistoryRows(){let filter=$('#paymentFilter')?.value||'all';let rows=db.payments.filter(p=>filter==='all'||p.groupId===filter);return table(['Tanggal','Ranting / Pangkalan','Jenis','Jumlah','Bukti','Catatan','Aksi'],rows.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(groupName(p.groupId))}</td><td>${esc(p.kind)}</td><td>${rupiah(p.amount)}</td><td>${p.proof?`<a href="${esc(p.proof)}" target="_blank" rel="noopener">Lihat bukti</a>`:'-'}</td><td>${esc(p.note||'-')}</td><td><button class="btn small danger" onclick="del('payments','${p.id}')">Hapus</button></td></tr>`).join(''))}
+function paymentHistoryRows(){let filter=$('#paymentFilter')?.value||'all';let rows=db.payments.filter(p=>filter==='all'||p.groupId===filter);return table(['Tanggal','Ranting / Pangkalan','Jenis','Jumlah','Bukti','Catatan','Aksi'],rows.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(groupName(p.groupId))}</td><td>${esc(p.kind)}</td><td>${rupiah(p.amount)}</td><td>${(p.proofPath||p.proof)?`<button class="btn small secondary" onclick="viewPaymentProof('${p.id}')">Lihat bukti</button>`:'-'}</td><td>${esc(p.note||'-')}</td><td><button class="btn small danger" onclick="del('payments','${p.id}')">Hapus</button></td></tr>`).join(''))}
+
+function paymentProofPath(payment){
+  if(payment.proofPath) return payment.proofPath;
+  const raw=String(payment.proof||'');
+  if(!raw) return '';
+  // Migrate old public Supabase object URLs to their bucket-relative path.
+  const marker='/storage/v1/object/public/ksh2026-photos/';
+  const signedMarker='/storage/v1/object/sign/ksh2026-photos/';
+  let i=raw.indexOf(marker);
+  if(i>=0) return decodeURIComponent(raw.slice(i+marker.length).split('?')[0]);
+  i=raw.indexOf(signedMarker);
+  if(i>=0) return decodeURIComponent(raw.slice(i+signedMarker.length).split('?')[0]);
+  // Older records may already contain a bucket-relative path.
+  if(!/^https?:\/\//i.test(raw) && !raw.startsWith('/')) return raw.replace(/^\/+/,'');
+  return '';
+}
+async function viewPaymentProof(paymentId){
+  const payment=db.payments.find(x=>x.id===paymentId);
+  if(!payment) return toast('Data pembayaran tidak ditemukan.');
+  const path=paymentProofPath(payment);
+  if(!path) return toast('Lokasi file bukti tidak dikenali. Unggah ulang bukti pembayaran tersebut.');
+  try{
+    // Gunakan public object URL untuk pratinjau. Ini menghindari permintaan
+    // createSignedUrl yang pada sebagian browser/koneksi dapat gagal dengan
+    // pesan generik "Failed to fetch". Bucket aplikasi ini juga memakai
+    // getPublicUrl untuk dokumentasi foto pengambilan baju.
+    const publicUrl=supabaseClient.storage.from('ksh2026-photos').getPublicUrl(path).data?.publicUrl;
+    if(!publicUrl) throw new Error('URL file dari Supabase tidak tersedia.');
+    const isPdf=/\.pdf(?:$|\?)/i.test(path);
+    const body=isPdf
+      ? `<iframe title="Bukti pembayaran PDF" src="${esc(publicUrl)}#toolbar=1"></iframe>`
+      : `<img src="${esc(publicUrl)}" alt="Bukti pembayaran" onerror="this.outerHTML='<p class=&quot;empty&quot;>File tidak dapat dimuat. Pastikan bucket ksh2026-photos diatur sebagai Public dan file masih tersedia.</p>'">`;
+    const root=document.createElement('div');
+    root.className='proof-viewer';
+    root.innerHTML=`<section class="proof-viewer-card"><header class="proof-viewer-head"><div><b>Bukti Pembayaran</b><div class="hint">${esc(groupName(payment.groupId))} · ${esc(payment.date||'')}</div></div><button class="btn secondary small" type="button" onclick="this.closest('.proof-viewer').remove()">Tutup ✕</button></header><div class="proof-viewer-body">${body}</div></section>`;
+    root.addEventListener('click',e=>{if(e.target===root)root.remove()});
+    document.body.appendChild(root);
+    // Simpan migrasi URL lama ke path bucket tanpa mengubah data pembayaran.
+    if(!payment.proofPath){payment.proofPath=path;payment.proof='';save();}
+  }catch(err){
+    console.error('Preview bukti pembayaran:',err);
+    toast('Bukti belum bisa ditampilkan. Periksa apakah bucket ksh2026-photos bersifat Public dan file masih tersedia. '+(err.message||''));
+  }
+}
 function renderPaymentHistory(){let el=$('#paymentHistoryRows');if(el)el.innerHTML=paymentHistoryRows()}
-function payments(){return head('Rekap Pembayaran','Catat pembayaran peserta dan Bindap, lampirkan bukti, dan pantau sisa tagihan.','<button class="btn" onclick="paymentModal()">+ Input Pembayaran</button>')+`<div class="cards">${stat('Total Tagihan',rupiah(db.groups.reduce((a,g)=>a+groupDue(g),0)),'Berdasarkan data peserta')}${stat('Total Dibayar',rupiah(db.payments.reduce((a,p)=>a+ +p.amount,0)),'Akumulasi pembayaran')}${stat('Sisa Tagihan',rupiah(db.groups.reduce((a,g)=>a+balance(g),0)),'Belum terbayarkan')}${stat('Bukti Pembayaran',db.payments.filter(p=>p.proof).length,'File bukti tersimpan')}</div><section class="panel"><h3>Status Pembayaran per Ranting / Pangkalan</h3>${table(['Ranting / Pangkalan','Tagihan','Dibayar','Sisa','Status','Aksi'],db.groups.map(g=>`<tr><td>${esc(g.name)}</td><td>${rupiah(groupDue(g))}</td><td>${rupiah(groupPaid(g))}</td><td>${rupiah(balance(g))}</td><td>${balance(g)===0?'<span class="pill green">LUNAS</span>':'<span class="pill amber">SISA '+rupiah(balance(g))+'</span>'}</td><td><button class="btn small" onclick="paymentModal('${g.id}')">Bayar</button></td></tr>`).join(''))}</section><section class="panel"><div class="panel-head"><h3>Riwayat & Bukti Pembayaran</h3><select id="paymentFilter" onchange="renderPaymentHistory()" style="max-width:320px"><option value="all">Semua Ranting / Pangkalan</option>${db.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div><div id="paymentHistoryRows">${paymentHistoryRows()}</div></section>`}
+function payments(){return head('Rekap Pembayaran','Catat pembayaran peserta dan Bindap, lampirkan bukti, dan pantau sisa tagihan.','<button class="btn" onclick="paymentModal()">+ Input Pembayaran</button>')+`<div class="cards">${stat('Total Tagihan',rupiah(db.groups.reduce((a,g)=>a+groupDue(g),0)),'Berdasarkan data peserta')}${stat('Total Dibayar',rupiah(db.payments.reduce((a,p)=>a+ +p.amount,0)),'Akumulasi pembayaran')}${stat('Sisa Tagihan',rupiah(db.groups.reduce((a,g)=>a+balance(g),0)),'Belum terbayarkan')}${stat('Bukti Pembayaran',db.payments.filter(p=>p.proofPath||p.proof).length,'File bukti tersimpan')}</div><section class="panel"><h3>Status Pembayaran per Ranting / Pangkalan</h3>${table(['Ranting / Pangkalan','Tagihan','Dibayar','Sisa','Status','Aksi'],db.groups.map(g=>`<tr><td>${esc(g.name)}</td><td>${rupiah(groupDue(g))}</td><td>${rupiah(groupPaid(g))}</td><td>${rupiah(balance(g))}</td><td>${balance(g)===0?'<span class="pill green">LUNAS</span>':'<span class="pill amber">SISA '+rupiah(balance(g))+'</span>'}</td><td><button class="btn small" onclick="paymentModal('${g.id}')">Bayar</button></td></tr>`).join(''))}</section><section class="panel"><div class="panel-head"><h3>Riwayat & Bukti Pembayaran</h3><select id="paymentFilter" onchange="renderPaymentHistory()" style="max-width:320px"><option value="all">Semua Ranting / Pangkalan</option>${db.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div><div id="paymentHistoryRows">${paymentHistoryRows()}</div></section>`}
 function paymentModal(groupId){let g=db.groups.find(x=>x.id===groupId);modal('Input Pembayaran',`<div class="field"><label>Ranting / Pangkalan</label><select id="payGroup">${db.groups.map(x=>`<option value="${x.id}" ${x.id===groupId?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="form-grid"><div class="field"><label>Jenis Pembayaran</label><select id="payKind"><option>Camp Fee Peserta</option><option>Bindap</option><option>Pembayaran Lainnya</option></select></div><div class="field"><label>Jumlah Pembayaran (Rp)</label>${moneyInput('payAmount','',true)}</div><div class="field"><label>Tanggal Pembayaran</label><input id="payDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Bukti Pembayaran (foto/PDF — tersimpan di Supabase)</label><input id="payProof" type="file" accept="image/*,application/pdf"></div></div><div class="field"><label>Catatan</label><textarea id="payNote" placeholder="Keterangan pembayaran"></textarea></div><p class="hint" id="payBalanceHint">Pilih pangkalan untuk melihat sisa tagihan.</p>`,'savePayment()');$('#payGroup').addEventListener('change',updatePayHint);$('#payKind').addEventListener('change',updatePayHint);updatePayHint()}
 function updatePayHint(){let g=db.groups.find(x=>x.id===$('#payGroup').value);if(g)$('#payBalanceHint').textContent='Sisa total tagihan saat ini: '+rupiah(balance(g))+'. Pembayaran akan mengurangi sisa tagihan.'}
 async function savePayment(){
@@ -1763,13 +1842,13 @@ async function savePayment(){
       const path='pembayaran/'+groupId+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;
       const {data,error}=await supabaseClient.storage.from('ksh2026-photos').upload(path,file,{upsert:false,contentType:file.type});
       if(error)throw error;
-      proof=supabaseClient.storage.from('ksh2026-photos').getPublicUrl(data.path).data.publicUrl;
+      proof=data.path;
     }catch(err){
       console.error('Upload bukti pembayaran ke Supabase Storage:',err);
       return toast('Bukti gagal diunggah ke Supabase. Periksa SQL Storage dan koneksi. '+(err.message||''));
     }
   }
-  const p={id:crypto.randomUUID(),groupId,kind:$('#payKind').value,amount,date:$('#payDate').value,proof,note:$('#payNote').value};
+  const p={id:crypto.randomUUID(),groupId,kind:$('#payKind').value,amount,date:$('#payDate').value,proofPath:proof,proof:'',note:$('#payNote').value};
   db.payments.push(p);
   save();
   closeModal();
