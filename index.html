@@ -1872,7 +1872,7 @@ function receiptPaymentRows(g){
 }
 function receiptMarkup(g){
   const code=ensureReceiptCode(g),raw=code.replace(/-/g,''),date=formatPaymentDateDMY(g.receiptDate||latestGroupPayment(g)?.date),total=totalSizes(g.sizes)+totalSizes(g.bindapSizes);
-  return `<article class="receipt-paper" id="receipt-${esc(g.id)}"><header class="receipt-brand-row"><img src="${RECEIPT_LOGO_S}" alt="Logo Saka Bhayangkara"><div class="receipt-heading"><b>KEMAH SADAR HUKUM</b><strong>TINGKAT DAERAH SULAWESI BARAT</strong><span>TAHUN 2026</span></div><img src="${RECEIPT_LOGO_EVENT}" alt="Logo Kemah Sadar Hukum"></header><div class="receipt-pangkalan">PANGKALAN: ${esc(g.name||'-').toLocaleUpperCase('id-ID')}</div><div class="receipt-meta"><span>No. Transaksi</span><b>${esc(code)}</b></div><div class="receipt-meta"><span>Tanggal</span><b>${esc(date)} <i class="receipt-paid">✓ LUNAS</i></b></div>${receiptPickupStatusMarkup(g)}<hr><h4>DAFTAR UKURAN BAJU — PESERTA &amp; BINDAP</h4><section class="receipt-size-section"><b>PESERTA:</b>${receiptSizeRows(g.sizes)}</section><hr><section class="receipt-size-section"><b>BINDAP:</b>${receiptSizeRows(g.bindapSizes)}</section><div class="receipt-total">JUMLAH KESELURUHAN: ${total.toLocaleString('id-ID')} Orang</div><hr><h4>RINCIAN PEMBAYARAN</h4><p class="receipt-note">Keterangan: Bayar Camfee</p><div class="receipt-payment-list">${receiptPaymentRows(g)}</div><div class="receipt-meta receipt-amount"><b>Total Dibayar</b><strong>${rupiah(groupPaid(g))}</strong></div><div class="receipt-scan-caption">⚡ SCAN BARCODE DI BAWAH SAAT PENGAMBILAN</div><div class="receipt-barcode-wrap"><svg class="receipt-barcode" data-code="${esc(raw)}"></svg></div><div class="receipt-code-text">Kode Transaksi: ${esc(code)}</div><footer>Simpan struk ini untuk pengambilan seragam.<br>Terima kasih! 🤎</footer></article>`;
+  return `<article class="receipt-paper" id="receipt-${esc(g.id)}"><header class="receipt-brand-row"><img src="${RECEIPT_LOGO_S}" alt="Logo Saka Bhayangkara"><div class="receipt-heading"><b>KEMAH SADAR HUKUM</b><strong>TINGKAT DAERAH SULAWESI BARAT</strong><span>TAHUN 2026</span></div><img src="${RECEIPT_LOGO_EVENT}" alt="Logo Kemah Sadar Hukum"></header><div class="receipt-pangkalan">PANGKALAN: ${esc(g.name||'-').toLocaleUpperCase('id-ID')}</div><div class="receipt-meta"><span>No. Transaksi</span><b>${esc(code)}</b></div><div class="receipt-meta"><span>Tanggal</span><b>${esc(date)} <i class="receipt-paid">✓ LUNAS</i></b></div>${receiptPickupStatusMarkup(g)}<hr><h4>DAFTAR UKURAN BAJU — PESERTA &amp; BINDAP</h4><section class="receipt-size-section"><b>PESERTA:</b>${receiptSizeRows(g.sizes)}</section><hr><section class="receipt-size-section"><b>BINDAP:</b>${receiptSizeRows(g.bindapSizes)}</section><div class="receipt-total">JUMLAH KESELURUHAN: ${total.toLocaleString('id-ID')} Orang</div><hr><h4>RINCIAN PEMBAYARAN</h4><p class="receipt-note">Keterangan: Bayar Camfee</p><div class="receipt-payment-list">${receiptPaymentRows(g)}</div><div class="receipt-meta receipt-amount"><b>Total Dibayar</b><strong>${rupiah(groupPaid(g))}</strong></div><div class="receipt-scan-caption">⚡ SCAN BARCODE DI BAWAH SAAT REGISTRASI</div><div class="receipt-barcode-wrap"><svg class="receipt-barcode" data-code="${esc(raw)}"></svg></div><div class="receipt-code-text">Kode Transaksi: ${esc(code)}</div><footer>Simpan struk ini untuk pengambilan seragam.<br>Terima kasih! 🤎</footer></article>`;
 }
 function paidReceiptGroups(){return db.groups.filter(isGroupFullyPaid).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'id'))}
 function renderReceiptBarcodes(root=document){if(!window.JsBarcode)return;root.querySelectorAll('svg.receipt-barcode').forEach(svg=>{try{JsBarcode(svg,svg.dataset.code,{format:'CODE128',displayValue:true,font:'Arial',fontSize:13,height:58,width:2,margin:4,lineColor:'#111',background:'#fff'})}catch(e){console.warn('Barcode struk:',e)}})}
@@ -1893,28 +1893,57 @@ let receiptScanStream=null,receiptScanActive=false,receiptZXingControls=null,rec
 let receiptScanAudioContext=null;
 function playReceiptScanBeep(){
   try{
+    // Bunyi konfirmasi scanner barcode retail: nada sinus pendek, tajam, dan bersih.
     const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx)return;
-    if(!receiptScanAudioContext)receiptScanAudioContext=new AudioCtx();
+    if(!AudioCtx) return;
+    if(!receiptScanAudioContext) receiptScanAudioContext=new AudioCtx();
     const ctx=receiptScanAudioContext;
-    if(ctx.state==='suspended')ctx.resume();
-
-    // Bunyi "TIK" pendek seperti scanner kasir, dengan volume sedang-jelas.
+    if(ctx.state==='suspended') ctx.resume().catch(()=>{});
     const now=ctx.currentTime;
-    const oscillator=ctx.createOscillator();
-    const gain=ctx.createGain();
-    oscillator.type='sine';
-    oscillator.frequency.setValueAtTime(1450,now);
-    oscillator.frequency.exponentialRampToValueAtTime(1050,now+0.075);
-    gain.gain.setValueAtTime(0.0001,now);
-    gain.gain.exponentialRampToValueAtTime(0.32,now+0.008);
-    gain.gain.setValueAtTime(0.32,now+0.045);
-    gain.gain.exponentialRampToValueAtTime(0.0001,now+0.105);
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-    oscillator.start(now);
-    oscillator.stop(now+0.11);
-  }catch(err){console.warn('Bunyi konfirmasi scan tidak tersedia:',err)}
+    const duration=0.082;
+    const master=ctx.createGain();
+    master.gain.setValueAtTime(0.0001,now);
+    master.gain.linearRampToValueAtTime(0.19,now+0.0025);
+    master.gain.setValueAtTime(0.19,now+0.012);
+    master.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+    master.connect(ctx.destination);
+
+    // Nada utama sinus agar tidak kasar seperti gelombang kotak.
+    const tone=ctx.createOscillator();
+    tone.type='sine';
+    tone.frequency.setValueAtTime(2850,now);
+    tone.frequency.exponentialRampToValueAtTime(2550,now+duration);
+    const toneLevel=ctx.createGain();
+    toneLevel.gain.value=0.9;
+    tone.connect(toneLevel);
+    toneLevel.connect(master);
+    tone.start(now);
+    tone.stop(now+duration+0.005);
+
+    // Harmonik tipis memberi karakter bunyi "bip" scanner tanpa terdengar pecah.
+    const harmonic=ctx.createOscillator();
+    harmonic.type='sine';
+    harmonic.frequency.setValueAtTime(5100,now);
+    harmonic.frequency.exponentialRampToValueAtTime(4700,now+duration);
+    const harmonicLevel=ctx.createGain();
+    harmonicLevel.gain.value=0.12;
+    harmonic.connect(harmonicLevel);
+    harmonicLevel.connect(master);
+    harmonic.start(now);
+    harmonic.stop(now+duration+0.005);
+
+    setTimeout(()=>{
+      try{
+        master.disconnect();
+        tone.disconnect();
+        toneLevel.disconnect();
+        harmonic.disconnect();
+        harmonicLevel.disconnect();
+      }catch(e){}
+    },150);
+  }catch(err){
+    console.warn('Bunyi konfirmasi scan tidak tersedia:',err);
+  }
 }
 async function startReceiptScanner(){
   try{
